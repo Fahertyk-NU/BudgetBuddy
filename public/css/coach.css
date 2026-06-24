@@ -1,0 +1,301 @@
+/* Proactive insights on dashboard */
+.insights {
+  margin-bottom: 1.5rem;
+}
+
+.insights-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ai-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 99px;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(24, 95, 165, 0.5);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(24, 95, 165, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(24, 95, 165, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(24, 95, 165, 0);
+  }
+}
+
+.insight-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.insight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.insight-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.insight-card.warning {
+  border-left-color: var(--over);
+}
+
+.insight-card.positive {
+  border-left-color: var(--under);
+}
+
+.insight-card.tip {
+  border-left-color: #d99a18;
+}
+
+.insight-icon {
+  flex-shrink: 0;
+  font-size: 1.1rem;
+}
+
+.insight-skeleton {
+  color: var(--muted);
+  font-size: 0.88rem;
+  padding: 12px 0;
+}
+
+/* Chat coach */
+.coach {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.chat-log {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 300px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+.chat-log::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-log::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+.chat-log::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.chat-log::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.msg {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  word-wrap: break-word;
+}
+
+.coach-msg {
+  background: var(--bg);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+  color: var(--text);
+}
+
+.user-msg {
+  background: var(--accent);
+  color: #fff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.thinking {
+  opacity: 0.55;
+  font-style: italic;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.chip {
+  background: var(--accent-bg);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 8px 12px;
+  border-radius: 99px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.chip:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.chat-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.chat-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.chat-form button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.chat-form button:hover {
+  background: #1a4d8a;
+  box-shadow: 0 4px 12px rgba(24, 95, 165, 0.3);
+  transform: translateY(-1px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .chat-log {
+    min-height: 250px;
+    max-height: 350px;
+    padding: 1rem;
+  }
+
+  .msg {
+    max-width: 90%;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+
+  .suggestions {
+    padding: 0 1rem 0.75rem;
+    gap: 6px;
+  }
+
+  .chip {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .chat-form {
+    padding: 0.75rem 1rem;
+    gap: 6px;
+  }
+
+  .chat-form input {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+
+  .chat-form button {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .chat-log {
+    min-height: 200px;
+    max-height: 300px;
+    padding: 0.75rem;
+  }
+
+  .msg {
+    max-width: 95%;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .coach {
+    border-radius: 8px;
+  }
+
+  .suggestions {
+    padding: 0 0.75rem 0.5rem;
+    gap: 4px;
+  }
+
+  .chip {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+
+  .chat-form {
+    padding: 0.5rem 0.75rem;
+    gap: 4px;
+    flex-direction: column;
+  }
+
+  .chat-form input {
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .chat-form button {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    width: 100%;
+  }
+}

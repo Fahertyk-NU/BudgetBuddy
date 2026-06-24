@@ -1,0 +1,338 @@
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.auth-card {
+  max-width: 360px;
+  margin: 3rem auto;
+  padding: 1rem;
+}
+
+.card label {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  gap: 4px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.card input,
+.card select {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--text);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.card input:focus,
+.card select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.card button[type="submit"] {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.card button[type="submit"]:hover {
+  background: #1a4d8a;
+  box-shadow: 0 4px 12px rgba(24, 95, 165, 0.3);
+  transform: translateY(-1px);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.row label {
+  flex: 1;
+  min-width: 150px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: all 0.3s ease;
+  min-width: 80px;
+}
+
+.tab:hover {
+  color: var(--accent);
+}
+
+.tab.active {
+  background: var(--card);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.tag-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: var(--accent-bg);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Transaction List Responsive */
+.txn-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.txn-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.txn-list li:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.txn-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.txn-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.txn-amt {
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 80px;
+  text-align: right;
+}
+
+/* Goal Card Responsive */
+.goal-card {
+  gap: 8px;
+}
+
+.goal-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.goal-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.goal-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.contrib-input {
+  width: 80px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .auth-card {
+    margin: 2rem auto;
+  }
+
+  .card {
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .card button[type="submit"] {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .row label {
+    min-width: auto;
+  }
+
+  .tabs {
+    gap: 2px;
+  }
+
+  .tab {
+    min-width: 70px;
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+
+  .txn-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .txn-side {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .txn-amt {
+    text-align: left;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    margin: 1rem auto;
+    padding: 1.5rem 1rem;
+  }
+
+  .card {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+  }
+
+  .card label {
+    font-size: 0.8rem;
+  }
+
+  .card input,
+  .card select {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+
+  .card button[type="submit"] {
+    padding: 8px;
+    font-size: 0.85rem;
+  }
+
+  .tabs {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .tab {
+    min-width: 60px;
+    padding: 6px;
+    font-size: 0.8rem;
+  }
+
+  .tag-preview {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .tag {
+    padding: 3px 8px;
+    font-size: 0.75rem;
+  }
+
+  .txn-list li {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .txn-main {
+    gap: 8px;
+    min-width: 100%;
+  }
+
+  .txn-side {
+    width: 100%;
+  }
+
+  .goal-actions {
+    gap: 6px;
+  }
+
+  .contrib-input {
+    width: 70px;
+    padding: 4px;
+    font-size: 0.8rem;
+  }
+}
