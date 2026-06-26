@@ -49,9 +49,9 @@ export async function renderDashboard(container) {
       </div>
     </section>
     <div class="metric-grid">
-      <div class="metric"><div class="metric-label">Spent</div><div class="metric-val">$${totalSpent.toFixed(0)}</div></div>
-      <div class="metric"><div class="metric-label">Budget</div><div class="metric-val">$${totalBudget.toFixed(0)}</div></div>
-      <div class="metric"><div class="metric-label">Remaining</div><div class="metric-val ${remaining < 0 ? "neg" : "pos"}">$${remaining.toFixed(0)}</div></div>
+      <div class="metric"><div class="metric-label">Spent</div><div class="metric-val">$${totalSpent.toLocaleString('en-US')}</div></div>
+      <div class="metric"><div class="metric-label">Budget</div><div class="metric-val">$${totalBudget.toLocaleString('en-US')}</div></div>
+      <div class="metric"><div class="metric-label">Remaining</div><div class="metric-val ${remaining < 0 ? "neg" : "pos"}">$${remaining.toLocaleString('en-US')}</div></div>
     </div>
     <div id="bars">${rows || '<p class="muted">No budgets set yet. Add some on the Budgets page.</p>'}</div>
 
